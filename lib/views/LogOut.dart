@@ -1,4 +1,5 @@
-/*import 'package:fianl_proyect/main.dart';
+// import 'package:fianl_proyect/main.dart';
+import 'package:fianl_proyect/views/WelcomeScreen.dart';
 import 'package:flutter/material.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,16 +10,16 @@ class logout {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     print(prefs.containsKey('login'));
     await prefs.remove('login');
+    await prefs.remove('role');
+    await prefs.remove('token');
     if (!prefs.containsKey("login")) {
       print(prefs.containsKey('login'));
       //await prefs.setBool("login", false);
       Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => WelcomeScreen(
-                  title: 'SIn sesion ',
-                )),
+            builder: (context) => WelcomeScreen()),
       );
     }
   }
-}*/
+}

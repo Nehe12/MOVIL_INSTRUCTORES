@@ -72,7 +72,7 @@ class _loginScreenState extends State<loginScreen> {
 
   Future<void> verificasession() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? role = prefs.getString('token');
+    String? role = prefs.getString('role');
     if (prefs.containsKey("login")) {
       switch (role) {
         case '1':
@@ -160,6 +160,7 @@ class _loginScreenState extends State<loginScreen> {
                   ),
                    TextField( 
                     controller: password,
+                    obscureText: true,
                     decoration: InputDecoration(
                         suffixIcon: Icon(
                           Icons.visibility_off,
