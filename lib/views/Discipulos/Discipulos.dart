@@ -91,6 +91,8 @@ class _DiscipulosState extends State<Discipulos> {
             isLoading = false;
           });
         } else {
+          var data = jsonDecode(response.body.toString());
+          print(data['msg']);
           throw Exception('Failed to load data');
         }
       } catch (e) {
@@ -300,7 +302,7 @@ class _DiscipulosState extends State<Discipulos> {
                     child: Container(
                       // width: 200,
                       height: 50,
-                      child: Center(child: Text('Opción 1')),
+                      child: Center(child: Text('No lo toques')),
                     ),
                   ),
                   PopupMenuItem<String>(
@@ -323,6 +325,9 @@ class _DiscipulosState extends State<Discipulos> {
                 onSelected: (String value) {
                   switch (value) {
                     case '1':
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text("Eres un negro")),
+                      );
                       break;
                     case '2':
                       Navigator.push(
