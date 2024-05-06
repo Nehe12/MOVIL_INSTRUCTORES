@@ -134,7 +134,7 @@ class _DiscipulosState extends State<Discipulos> {
           MaterialPageRoute(builder: (context) => Discipulos()),
         );
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Post created sucessfull')));
+            .showSnackBar(SnackBar(content: Text(data['msg'])));
       } else {
         var data = jsonDecode(response.body.toString());
         var msg = data['msg'];
@@ -267,7 +267,7 @@ class _DiscipulosState extends State<Discipulos> {
   void initState() {
     super.initState();
     fetchData();
-    verificasession();
+     verificasession();
     discipulos = discipulos;
     _searchController.addListener(_performSearch);
   }
@@ -421,6 +421,14 @@ class _DiscipulosState extends State<Discipulos> {
                               icon: const Icon(Icons.edit),
                               // tooltip: 'Show Snackbar',
                               onPressed: () {
+                                d_phone.text = discipulos['d_phone'].toString();
+                                d_nombre.text = discipulos['d_nombre'].toString();
+                                d_apellidoPaterno.text = discipulos['d_apellidoPaterno'].toString();
+                                d_apellidoMaterno.text = discipulos['d_apellidoMaterno'].toString();
+                                d_direccion.text = discipulos['d_direccion'].toString();
+                                d_email.text = discipulos['d_email'].toString();
+                                d_sexo.text = discipulos['d_sexo'].toString();
+                                d_fechaNacimiento.text = discipulos['d_fechaNacimiento'].toString();                              
                                 Navigator.push(context, MaterialPageRoute<void>(
                                   builder: (BuildContext context) {
                                     return Scaffold(
@@ -432,6 +440,7 @@ class _DiscipulosState extends State<Discipulos> {
                                             SingleChildScrollView(
                                               child: Column(
                                                 children: [
+                                                  
                                                   Padding(
                                                     padding: EdgeInsets.only(
                                                         left: 8,
@@ -442,26 +451,18 @@ class _DiscipulosState extends State<Discipulos> {
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        // suffixIcon: Icon(
-                                                        //   Icons.visibility_off,
-                                                        //   color: Colors.grey,
-                                                        // ),
-                                                        hintText: discipulos[
-                                                                'd_phone']
-                                                            .toString(),
+                                                        
+                                                        hintText: discipulos['d_phone'].toString(),
                                                         labelText: 'Telefono',
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
                                                       ),
+                                                      
                                                       inputFormatters: [
-                                                        FilteringTextInputFormatter
-                                                            .allow(RegExp(
-                                                                r'[0-9]')),
-                                                      ],
+                                                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),],
                                                     ),
                                                   ),
                                                   Padding(
@@ -474,17 +475,18 @@ class _DiscipulosState extends State<Discipulos> {
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        hintText: discipulos[
-                                                                'd_nombre']
-                                                            .toString(),
+                                                        
+                                                        hintText: discipulos['d_nombre'].toString(),
                                                         labelText: 'Nombre',
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
+                                                        
                                                       ),
+                                                      
+                                                      
                                                     ),
                                                   ),
                                                   Padding(
@@ -493,23 +495,23 @@ class _DiscipulosState extends State<Discipulos> {
                                                         top: 15,
                                                         right: 8),
                                                     child: TextField(
-                                                      controller:
-                                                          d_apellidoPaterno,
+                                                      controller: d_apellidoPaterno,
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        hintText: discipulos[
-                                                                'd_apellidoPaterno']
-                                                            .toString(),
-                                                        labelText:
-                                                            'Apellido Paterno',
+                                                        
+                                                        hintText: discipulos['d_apellidoPaterno'].toString(),
+                                                        labelText: 'Apellido Paterno',
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
+                                                        
                                                       ),
+                                                      
+                                                      inputFormatters: [
+                                                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),],
                                                     ),
                                                   ),
                                                   Padding(
@@ -518,22 +520,19 @@ class _DiscipulosState extends State<Discipulos> {
                                                         top: 15,
                                                         right: 8),
                                                     child: TextField(
-                                                      controller:
-                                                          d_apellidoMaterno,
+                                                      controller: d_apellidoMaterno,
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        hintText: discipulos[
-                                                                'd_apellidoMaterno']
-                                                            .toString(),
-                                                        labelText:
-                                                            'Apellido Materno',
+                                                        
+                                                        hintText: discipulos['d_apellidoMaterno'].toString(),
+                                                        labelText: 'Apellido Materno',
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
+                                                        
                                                       ),
                                                     ),
                                                   ),
@@ -547,17 +546,18 @@ class _DiscipulosState extends State<Discipulos> {
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
+                                                        
+                                                        hintText: discipulos['d_direccion'].toString(),
                                                         labelText: 'Dirección',
-                                                        hintText: discipulos[
-                                                                'd_direccion']
-                                                            .toString(),
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
+                                                        
                                                       ),
+                                                      
+                                                      
                                                     ),
                                                   ),
                                                   Padding(
@@ -570,26 +570,17 @@ class _DiscipulosState extends State<Discipulos> {
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        labelText: 'Email',
-                                                        hintText: discipulos[
-                                                                'd_email']
-                                                            .toString(),
+                                                        
+                                                        hintText: discipulos['d_email'].toString(),
                                                         labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
                                                         ),
+                                                        
                                                       ),
-                                                      keyboardType:
-                                                          TextInputType
-                                                              .emailAddress,
-                                                      // inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,}\.[a-zA-Z]{2,}$')),],
-                                                      // inputFormatters: [
-                                                      //   FilteringTextInputFormatter
-                                                      //       .allow(RegExp(
-                                                      //           r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$'))
-                                                      // ],
+                                                      
+                                                      
                                                     ),
                                                   ),
                                                   Padding(
@@ -602,21 +593,51 @@ class _DiscipulosState extends State<Discipulos> {
                                                       // obscureText: true,
                                                       decoration:
                                                           InputDecoration(
-                                                        hintText: discipulos[
-                                                                'd_sexo']
-                                                            .toString(),
+                                                        
+                                                        hintText: discipulos['d_sexo'].toString(),
                                                         labelText: 'Sexo',
-                                                        labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
-                                                        ),
+                                                          labelStyle: TextStyle(
+                                                            fontWeight: FontWeight.bold,
+                                                            color:
+                                                                Color.fromARGB(179, 2, 2, 91),
+                                                          ),
+                                                        
                                                       ),
+                                                      
+                                                      
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: EdgeInsets.only(
+                                                        left: 8,
+                                                        top: 15,
+                                                        right: 8),
+                                                    child: TextField(
+                                                      controller: d_fechaNacimiento,
+                                                      onTap: () =>
+                                                          _selectDate(context),
+                                                      decoration:
+                                                          InputDecoration(
+                                                        
+                                                        hintText: discipulos['d_fechaNacimiento'].toString(),
+                                                        labelText: 'Fecha de Nacimiento',
+                                                        labelStyle: TextStyle(
+                                                          fontWeight: FontWeight.bold,
+                                                          color:
+                                                              Color.fromARGB(179, 2, 2, 91),
+                                                        ),
+                                                        
+                                                        suffixIcon: Icon(Icons
+                                                            .calendar_today), 
+                                                      ),
+                                                      
+                                                      
                                                     ),
                                                   ),
                                                   
-                                                  Padding(
+                                                  
+                                                  
+                                                  /*Padding(
                                                     padding: EdgeInsets.only(
                                                         left: 8,
                                                         top: 15,
@@ -644,7 +665,7 @@ class _DiscipulosState extends State<Discipulos> {
                                                             .calendar_today),
                                                       ),
                                                     ),
-                                                  ),
+                                                  ),*/
                                                   /* Padding(
                                     padding: EdgeInsets.only(
                                         left: 8, top: 15, right: 8),
@@ -682,14 +703,22 @@ class _DiscipulosState extends State<Discipulos> {
                                                         onPressed: () {
                                                           update(
                                                              discipulos['id_discipulo'].toString(),
-                                                              d_phone.text.toString(),
-                                                              d_nombre.text.toString(),
-                                                              d_apellidoPaterno.text.toString(),
-                                                              d_apellidoMaterno.text.toString(),
-                                                              d_direccion.text.toString(),
-                                                              d_email.text.toString(),
-                                                              d_sexo.text.toString(),
-                                                              d_fechaNacimiento.text.toString(),
+                                                            //  discipulos['d_phone'].toString(),
+                                                               d_phone.text,
+                                                               d_nombre.text,
+                                                              //  discipulos['d_nombre'].toString(),
+                                                              // discipulos['d_apellidoPaterno'].toString(),
+                                                               d_apellidoPaterno.text,
+                                                               d_apellidoMaterno.text,
+                                                              // discipulos['d_apellidoMaterno'].toString(),
+                                                               d_direccion.text,
+                                                              // discipulos['d_direccion'].toString(),
+                                                               d_email.text,
+                                                              // discipulos['d_email'].toString(),
+                                                               d_sexo.text,
+                                                              // discipulos['d_sexo'].toString(),
+                                                               d_fechaNacimiento.text,
+                                                              // discipulos['d_fechaNacimiento'].toString()
                                                              );
 
                                                           // login(usuario.text.toString(), password.text.toString());
@@ -879,12 +908,12 @@ class _DiscipulosState extends State<Discipulos> {
                                                 Color.fromARGB(179, 2, 2, 91),
                                           ),
                                         ),
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        inputFormatters: [
-                                          FilteringTextInputFormatter.allow(RegExp(
-                                              r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$'))
-                                        ],
+                                        // keyboardType:
+                                        //     TextInputType.emailAddress,
+                                        // inputFormatters: [
+                                        //   FilteringTextInputFormatter.allow(RegExp(
+                                        //       r'^+@+\$'))
+                                        // ],
                                       ),
                                     ),
                                     Padding(

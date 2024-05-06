@@ -38,7 +38,7 @@ class _loginScreenState extends State<loginScreen> {
         print("Usuario logueado!");
 
         prefs.setBool('login', true);
-        prefs.setString('usuario', usuario);
+        // prefs.setString('usuario', usuario);
 
         var preff = prefs.getBool('login');
         print(preff);
@@ -73,6 +73,7 @@ class _loginScreenState extends State<loginScreen> {
   Future<void> verificasession() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? role = prefs.getString('role');
+    print("ROLE: $role");
     if (prefs.containsKey("login")) {
       switch (role) {
         case '1':
@@ -96,6 +97,14 @@ class _loginScreenState extends State<loginScreen> {
         default:
       }
     }
+   /* else
+    {
+      Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) {
+              return loginScreen();
+            },
+          ));
+    }*/
   }
 
   void initState() {
