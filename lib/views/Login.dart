@@ -31,7 +31,7 @@ class _loginScreenState extends State<loginScreen> {
 
         SharedPreferences prefs = await SharedPreferences.getInstance();
         await prefs.setString('token', accessToken);
-        await prefs.setString('role', data['role']);
+        await prefs.setString('role', role);
 
         print(data['token']);
         print(data['role']);
@@ -47,7 +47,7 @@ class _loginScreenState extends State<loginScreen> {
           case '1':
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => Discipulos()),
+              MaterialPageRoute(builder: (context) => HomeScreen()),
             );
             break;
           case '2':
@@ -57,7 +57,7 @@ class _loginScreenState extends State<loginScreen> {
           case '4':
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => DataTableExampleApp()),
+              MaterialPageRoute(builder: (context) => HomeScreen()),
             );
             break;
           default:
@@ -74,37 +74,39 @@ class _loginScreenState extends State<loginScreen> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? role = prefs.getString('role');
     print("ROLE: $role");
+    print("login");
+    print(prefs.containsKey('login'));
     if (prefs.containsKey("login")) {
-      switch (role) {
-        case '1':
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) {
-              return Discipulos();
-            },
-          ));
-          break;
-        case '2':
-          break;
-        case '3':
-          break;
-        case '4':
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) {
-              return DataTableExampleApp();
-            },
-          ));
-          break;
-        default:
-      }
+      print(prefs.containsKey('login'));
+      print("login");
+       Navigator.of(context).push(MaterialPageRoute(
+             builder: (context) {
+               return HomeScreen();
+             },
+           ));
+      // switch (role) {
+      //   case '1':
+      //     Navigator.of(context).push(MaterialPageRoute(
+      //       builder: (context) {
+      //         return Discipulos();
+      //       },
+      //     ));
+      //     break;
+      //   case '2':
+      //     break;
+      //   case '3':
+      //     break;
+      //   case '4':
+      //     Navigator.of(context).push(MaterialPageRoute(
+      //       builder: (context) {
+      //         return HomeScreen();
+      //       },
+      //     ));
+      //     break;
+      //   default:
+      // }
     }
-   /* else
-    {
-      Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) {
-              return loginScreen();
-            },
-          ));
-    }*/
+   
   }
 
   void initState() {

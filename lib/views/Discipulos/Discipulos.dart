@@ -4,11 +4,13 @@ import 'dart:io';
 // import 'dart:js_interop';
 import 'package:fianl_proyect/views/Discipulos/Graficas.dart';
 import 'package:fianl_proyect/views/LogOut.dart';
+// import 'package:fianl_proyect/views/utils/Drawer.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fianl_proyect/views/Login.dart';
+import 'package:fianl_proyect/views/utils/Drawer.dart' ;
 
 //  void main() {
 //    runApp(MaterialApp(
@@ -42,6 +44,7 @@ class _DiscipulosState extends State<Discipulos> {
   bool isLoading = true;
   // List<dynamic> _filteredData = [];
 
+  
   Future<void> _selectDate(BuildContext context) async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -61,7 +64,11 @@ class _DiscipulosState extends State<Discipulos> {
 
   Future<void> verificasession() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    print("discipulos");
+    print(prefs.containsKey('login'));
     if (!prefs.containsKey("login")) {
+      print(prefs.containsKey('login'));
+      print("discipulos");
       Navigator.of(context).push(MaterialPageRoute(
         builder: (context) {
           return loginScreen();
@@ -126,15 +133,16 @@ class _DiscipulosState extends State<Discipulos> {
 
       if (response.statusCode == 200) {
         var data = jsonDecode(response.body.toString());
-
+        var msg = data['msg'];
         print("Post created");
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => Discipulos()),
-        );
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(builder: (context) => Discipulos()),
+        // );
+        fetchData();
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(data['msg'])));
+            .showSnackBar(SnackBar(content: Text(msg)));
       } else {
         var data = jsonDecode(response.body.toString());
         var msg = data['msg'];
@@ -145,7 +153,7 @@ class _DiscipulosState extends State<Discipulos> {
           MaterialPageRoute(builder: (context) => Discipulos()),
         );
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('failed to create post!')));
+            .showSnackBar(SnackBar(content: Text(msg)));
       }
     } catch (e) {
       print(e.toString());
@@ -188,15 +196,16 @@ class _DiscipulosState extends State<Discipulos> {
 
        if (response.statusCode == 200) {
          var data = jsonDecode(response.body.toString());
-
+        var msg = data['msg'];
          print("Post Update");
 
-         Navigator.push(
-           context,
-           MaterialPageRoute(builder: (context) => Discipulos()),
-         );
+        //  Navigator.push(
+        //    context,
+        //    MaterialPageRoute(builder: (context) => Discipulos()),
+        //  );
+        fetchData();
          ScaffoldMessenger.of(context).showSnackBar(
-             const SnackBar(content: Text('Post update sucessfull')));
+             const SnackBar(content: Text('Post update')));
        } else {
          var data = jsonDecode(response.body.toString());
          print(data['msg']);
@@ -283,7 +292,13 @@ class _DiscipulosState extends State<Discipulos> {
     return MaterialApp(
         title: 'Discipulos',
         home: Scaffold(
-          appBar: AppBar(
+          appBar:PreferredSize(
+      preferredSize: Size.fromHeight(kToolbarHeight + 30.0),
+          child: AppBar(
+            
+          bottom: PreferredSize(
+          preferredSize: Size.fromHeight(40.0), // Altura del espacio adicional
+          child: AppBar(
             title: TextField(
               controller: _searchController,
               style: const TextStyle(color: Color.fromARGB(179, 2, 2, 91)),
@@ -348,42 +363,13 @@ class _DiscipulosState extends State<Discipulos> {
               ),
             ],
           ),
-          // drawer: Drawer(
-          //   child: Padding(
-          //     padding: const EdgeInsets.fromLTRB(16.0, 100.0, 16.0, 100.0), // Espacio arriba y abajo
-          //     child: Container(
-          //       width: MediaQuery.of(context).size.width * 0.7,
-          //       child: Column(
-          //         crossAxisAlignment: CrossAxisAlignment.start,
-          //         children: [
-          //           Padding(
-          //             padding: const EdgeInsets.all(16.0),
-          //             child: Text(
-          //               'Opciones',
-          //               style: TextStyle(
-          //                   fontSize: 20, fontWeight: FontWeight.bold),
-          //             ),
-          //           ),
-          //           ListTile(
-          //             title: Text('Cerrar Sesión'),
-          //             onTap: () {
-          //               logout out = new logout();
-          //               out.clearSharedPrefs(context);
-          //             },
-          //           ),
-          //           ListTile(
-          //             title: Text('Ayuda'),
-          //             onTap: () {
-          //               // Acción al hacer clic en Ayuda
-          //             },
-          //           ),
-          //           // Agrega más opciones según sea necesario
-          //         ],
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          body: isLoading
+        ),
+            
+          ),
+          ),
+          
+          body:
+            isLoading
               ? Center(child: CircularProgressIndicator())
               : SingleChildScrollView(
                   child: DataTable(
@@ -428,7 +414,7 @@ class _DiscipulosState extends State<Discipulos> {
                                 d_direccion.text = discipulos['d_direccion'].toString();
                                 d_email.text = discipulos['d_email'].toString();
                                 d_sexo.text = discipulos['d_sexo'].toString();
-                                d_fechaNacimiento.text = discipulos['d_fechaNacimiento'].toString();                              
+                                d_fechaNacimiento.text = discipulos['d_fechaNacimiento'].toString();                       
                                 Navigator.push(context, MaterialPageRoute<void>(
                                   builder: (BuildContext context) {
                                     return Scaffold(
@@ -635,49 +621,7 @@ class _DiscipulosState extends State<Discipulos> {
                                                     ),
                                                   ),
                                                   
-                                                  
-                                                  
-                                                  /*Padding(
-                                                    padding: EdgeInsets.only(
-                                                        left: 8,
-                                                        top: 15,
-                                                        right: 8),
-                                                    child: TextField(
-                                                      controller:
-                                                          d_fechaNacimiento,
-                                                      // obscureText: true,
-                                                      onTap: () =>
-                                                          _selectDate(context),
-                                                      decoration:
-                                                          InputDecoration(
-                                                        hintText: discipulos[
-                                                                'd_fechaNacimiento']
-                                                            .toString(),
-                                                        labelText:
-                                                            'Fecha de Nacimiento',
-                                                        labelStyle: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Color.fromARGB(
-                                                              179, 2, 2, 91),
-                                                        ),
-                                                        suffixIcon: Icon(Icons
-                                                            .calendar_today),
-                                                      ),
-                                                    ),
-                                                  ),*/
-                                                  /* Padding(
-                                    padding: EdgeInsets.only(
-                                        left: 8, top: 15, right: 8),
-                                    child: TextField(
-                                        // controller: _title,
-                                        decoration: InputDecoration(
-                                            labelText: "Title",
-                                            hintText: "Title",
-                                            border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8))))),*/
+                                                 
                                                   const SizedBox(
                                                     height: 10,
                                                   ),
@@ -703,23 +647,18 @@ class _DiscipulosState extends State<Discipulos> {
                                                         onPressed: () {
                                                           update(
                                                              discipulos['id_discipulo'].toString(),
-                                                            //  discipulos['d_phone'].toString(),
+                                                            
                                                                d_phone.text,
                                                                d_nombre.text,
-                                                              //  discipulos['d_nombre'].toString(),
-                                                              // discipulos['d_apellidoPaterno'].toString(),
                                                                d_apellidoPaterno.text,
                                                                d_apellidoMaterno.text,
-                                                              // discipulos['d_apellidoMaterno'].toString(),
                                                                d_direccion.text,
-                                                              // discipulos['d_direccion'].toString(),
                                                                d_email.text,
-                                                              // discipulos['d_email'].toString(),
                                                                d_sexo.text,
-                                                              // discipulos['d_sexo'].toString(),
                                                                d_fechaNacimiento.text,
-                                                              // discipulos['d_fechaNacimiento'].toString()
+                                                             
                                                              );
+                                                             Navigator.pop(context);
 
                                                           // login(usuario.text.toString(), password.text.toString());
                                                         },
@@ -751,12 +690,7 @@ class _DiscipulosState extends State<Discipulos> {
                                           ],
                                         )
 
-                                        // const Center(
-                                        //   child: Text(
-                                        //     'This is the next page',
-                                        //     style: TextStyle(fontSize: 24),
-                                        //   ),
-                                        // ),
+                                       
                                         );
                                   },
                                 ));
@@ -767,7 +701,10 @@ class _DiscipulosState extends State<Discipulos> {
                       ]);
                     }).toList(),
                   ),
+                  
                 ),
+          // bottomNavigationBar: CustomNavigationDrawer(),
+               
           floatingActionButton: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -799,6 +736,14 @@ class _DiscipulosState extends State<Discipulos> {
               ),
               FloatingActionButton(
                 onPressed: () {
+                  d_phone.text = '';
+                  d_nombre.text = '';
+                  d_apellidoPaterno.text = '';
+                  d_apellidoMaterno.text = '';
+                  d_direccion.text = '';
+                  d_email.text = '';
+                  d_sexo.text = '';
+                  d_fechaNacimiento.text = '';  
                   Navigator.push(context, MaterialPageRoute<void>(
                     builder: (BuildContext context) {
                       return Scaffold(
@@ -949,18 +894,7 @@ class _DiscipulosState extends State<Discipulos> {
                                         ),
                                       ),
                                     ),
-                                    /* Padding(
-                                    padding: EdgeInsets.only(
-                                        left: 8, top: 15, right: 8),
-                                    child: TextField(
-                                        // controller: _title,
-                                        decoration: InputDecoration(
-                                            labelText: "Title",
-                                            hintText: "Title",
-                                            border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        8))))),*/
+                                   
                                     const SizedBox(
                                       height: 10,
                                     ),
@@ -1007,6 +941,7 @@ class _DiscipulosState extends State<Discipulos> {
                                                 d_fechaNacimiento.text
                                                     .toString());
                                             }
+                                            Navigator.pop(context);
                                           },
                                           style: ButtonStyle(
                                             backgroundColor:
@@ -1041,12 +976,7 @@ class _DiscipulosState extends State<Discipulos> {
                             ],
                           )
 
-                          // const Center(
-                          //   child: Text(
-                          //     'This is the next page',
-                          //     style: TextStyle(fontSize: 24),
-                          //   ),
-                          // ),
+                         
                           );
                     },
                   ));

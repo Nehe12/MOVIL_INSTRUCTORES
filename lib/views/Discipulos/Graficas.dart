@@ -142,10 +142,27 @@ class _ChartPieState extends State<ChartPie> {
   @override
     Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('Gráficas'),
+      home: Scaffold(appBar:PreferredSize(
+      preferredSize: Size.fromHeight(kToolbarHeight + 30.0),
+          child: AppBar(
+            bottom: PreferredSize(
+          preferredSize: Size.fromHeight(40.0), // Altura del espacio adicional
+          child: Container(
+            height: 40,
+            alignment: Alignment.center,
+            child: Text(
+              'Gráficas',
+              style: TextStyle(
+                // color: Color.fromARGB(255, 6, 88, 240),
+                fontSize: 16.0,
+              ),
+            ),
+            
+          ),
         ),
+          
+        ),
+      ),
         body: isLoading
             ? Center(child: CircularProgressIndicator())
             : Column(

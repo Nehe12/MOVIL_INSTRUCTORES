@@ -17,35 +17,41 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Future<void> verificasession() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? role = prefs.getString('role');
+    print("discipulos");
+    print(prefs.containsKey('login'));
     if (!prefs.containsKey("login")) {
-      
+      print(prefs.containsKey('login'));
+      print("discipulos");
     Navigator.of(context).push(MaterialPageRoute(
             builder: (context) {
               return loginScreen();
             },
           ));
     }else {
-      
-
-      switch (role) {
-          case '1':
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => Discipulos()),
-            );
-            break;
-          case '2':
-            break;
-          case '3':
-            break;
-          case '4':
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => DataTableExampleApp()),
-            );
-            break;
-          default:
-        }
+      Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) {
+              return HomeScreen();
+            },
+          ));
+      // switch (role) {
+      //     case '1':
+      //       Navigator.push(
+      //         context,
+      //         MaterialPageRoute(builder: (context) => HomeScreen()),
+      //       );
+      //       break;
+      //     case '2':
+      //       break;
+      //     case '3':
+      //       break;
+      //     case '4':
+      //       Navigator.push(
+      //         context,
+      //         MaterialPageRoute(builder: (context) => HomeScreen()),
+      //       );
+      //       break;
+      //     default:
+      //   }
     
 
     }

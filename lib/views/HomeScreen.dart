@@ -1,155 +1,36 @@
-import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' ;
-// import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fianl_proyect/views/utils/Drawer.dart';
 
-// void main() {
-//   runApp(MaterialApp(
-//     title: 'DataTable Example',
-//     theme: ThemeData(primarySwatch: Colors.blue),
-//     home: DataTableExampleApp(),
-//   ));
-// }
-
-class DataTableExampleApp extends StatefulWidget {
-  const DataTableExampleApp({Key? key}) : super(key: key);
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key}) : super(key: key);
 
   @override
-  _DataTableExampleAppState createState() => _DataTableExampleAppState();
+  _HomeScreenState createState() => _HomeScreenState();
 }
-
-class _DataTableExampleAppState extends State<DataTableExampleApp> {
-  List<dynamic> activeInstructors = [];
-  List<dynamic> inactiveInstructors = [];
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    fetchData();
-  }
-  String apiUrl ='https://ainstructores.adventistasumn.org/apiinstructoresumn/public/api/v1/instructores';
-  Future<void> fetchData() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? accessToken = prefs.getString('token');
-    if (accessToken != null) {
-      try {
-        final response = await get(Uri.parse( apiUrl),
-          headers: {'Authorization': 'Bearer $accessToken'},
-        );
-        print("Esta es la respuesta: "+response.body);
-        // if (response.statusCode == 200) {
-          print(response.body);
-          final Map<String, dynamic> data = jsonDecode(response.body);
-          setState(() {
-            activeInstructors = data['instructoresActivos'].values.toList();
-            inactiveInstructors = data['instructoresInactivos'].values.toList();
-            isLoading = false;
-          });
-        // } else 
-        {
-          throw Exception('Failed to load data:${response.statusCode}');
-        }
-      } catch (e ) {
-        e is Response;
-        print('Error fetching data: ${Response}');
-        // print('Error fetching data: ${Response.response.body}');
-      }
-    }else{
-      print("Error de autenticacjon");
-    }
-  }
-
-  int getTotalInstructors() {
-    return activeInstructors.length + inactiveInstructors.length;
-  }
-
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('DataTable Example'),
+        title: Text('HomeScreen'),
       ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(
-              child: Text('Navigation Drawer'),
-              decoration: BoxDecoration(
-                color: Colors.blue,
-              ),
-            ),
-            ListTile(
-              title: Text('Active Instructors'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              title: Text('Inactive Instructors'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              title: Text('Home'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        ),
+       /*body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages,
       ),
-      body: isLoading
-          ? Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              child: DataTable(
-                columns: const <DataColumn>[
-                  DataColumn(label: Text('ID')),
-                  DataColumn(label: Text('Nombre')),
-                  DataColumn(label: Text('Apellido Paterno')),
-                  DataColumn(label: Text('Apellido Materno')),
-                  DataColumn(label: Text('Email')),
-                  DataColumn(label: Text('Celular')),
-                ],
-                rows: activeInstructors.map((instructor) {
-                  return DataRow(cells: [
-                    DataCell(Text(instructor['id_usuario'].toString())),
-                    DataCell(Text(instructor['nombre'].toString())),
-                    DataCell(Text(instructor['a_paterno'].toString())),
-                    DataCell(Text(instructor['a_materno'].toString())),
-                    DataCell(Text(instructor['email'].toString())),
-                    DataCell(Text(instructor['celular'].toString())),
-                  ]);
-                }).toList(),
-              ),
-            ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Total Instructors'),
-                content: Text('Total: ${getTotalInstructors()}'),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text('Close'),
-                  ),
-                ],
-              );
-            },
-          );
+      bottomNavigationBar: CustomNavigationDrawer(
+        onItemSelected: (index) {
+          setState(() {
+            _selectedIndex = index; // Cambia el índice al seleccionar una página en el Drawer
+          });
         },
-        tooltip: 'Total Instructors',
-        child: Icon(Icons.info),
+      ),*/
+      body: Center(
+        child: Text('Contenido de HomeScreen'),
       ),
+      
+      
+      bottomNavigationBar: CustomNavigationDrawer(), // Utiliza CustomNavigationDrawer como un widget aquí
     );
   }
 }

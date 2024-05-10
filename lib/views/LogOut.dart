@@ -12,9 +12,11 @@ class logout {
     await prefs.remove('login');
     await prefs.remove('role');
     await prefs.remove('token');
+    // await prefs.setBool("login", false);
     if (!prefs.containsKey("login")) {
       print(prefs.containsKey('login'));
       //await prefs.setBool("login", false);
+      print(prefs.containsKey('login'));
       Navigator.push(
         context,
         MaterialPageRoute(
